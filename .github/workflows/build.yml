@@ -19,7 +19,7 @@ jobs:
           distribution: temurin
           java-version: 17
       - uses: gradle/actions/setup-gradle@v6
-      - run: ./gradlew --no-daemon :app:lintRelease :app:assembleRelease
+      - run: ./gradlew --no-daemon :app:testReleaseUnitTest :app:lintRelease :app:assembleRelease
       - run: ci/sign.sh app/build/outputs/apk/release/app-release-unsigned.apk yoder-volume.apk
       - uses: actions/upload-artifact@v7
         with:

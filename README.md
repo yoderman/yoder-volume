@@ -1,7 +1,11 @@
 # Yoder Volume
 
-Replaces the system volume popup on an Atoto A5L head unit (Android 9) with its own bar.
-The bar is still a draft design.
+For an Atoto A5L head unit (Android 9):
+
+- Replaces the system volume popup with a bar that slides over the top of the screen, with a line
+  that can fill with the volume.
+- Speed volume: turns the volume up with GPS speed. Yoder Launcher picks High, Mid, Low or Off
+  (Audio > Sound); this app has the speeds of each.
 
 It runs as the system (`android.uid.system`), signed with Android's public "platform" test key,
 which this unit's firmware is built with. It will not install on a phone. Because that key is
