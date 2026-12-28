@@ -1,0 +1,37 @@
+name: Build
+
+on:
+  push:
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+
+permissions:
+  contents: write # to publish a release
+
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v6
+      - run: ./gradlew --no-daemon :app:lintRelease :app:assembleRelease
+      - run: ci/sign.sh app/build/outputs/apk/release/app-release-unsigned.apk yoder-volume.apk
+      - uses: actions/upload-artifact@v7
+        with:
+          name: apk
+          path: yoder-volume.apk
+          retention-days: 30
+      # The tag is v<version code>, which the app's updater compares with its own.
+      - name: Publish a release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v$GITHUB_RUN_NUMBER" yoder-volume.apk --latest --target "$GITHUB_SHA" \
+            --title "Yoder Volume $GITHUB_RUN_NUMBER" \
+            --notes "Head unit only (Atoto A5L, Android 9)."
